@@ -9,7 +9,7 @@
 - ⛔ **Resolve the owner from the BRANCH, not the tab's name.** If no tab maps to the owning branch, say so and send nothing. Read what the tab has already said (`cctabs transcript`) and relay what was SAID, not your conclusions. The three gates in full: [references/routing.md](routing.md).
 - **Text containing `--` is just text** (0.6.3+): `cctabs send auth "run publish.sh --push"` and `cctabs new … --prompt "… --push …"` both work. Only a message that is a single bare flag-shaped word needs the terminator: `cctabs send auth -- --push`.
 - ⛔ **Read a send's LAST line, and its exit code.** `NOT SENT to …` (exit 1) means nothing was submitted — the box held a draft, the text didn't land, or Enter didn't take. `| tail -1` is safe from 0.6.3 (the error used to be followed by a blank line, so it printed nothing). A refusal on a draft that is itself a peer's message meant for that tab is the one case for `--allow-draft`.
-- ⛔ **`nothing from the text appeared in the tab` means the tab is on a rendered menu** — don't retry with `--path` and don't drive the menu blind; `cctabs scrollback` it and escalate (the trust dialog is the one exception, above). The 1 KB busy-tab refusal means shorten the message, not `--force` it.
+- ⛔ **`nothing from the text appeared in the tab` means the tab is on a rendered menu** — don't retry with `--path` and don't drive the menu blind; `cctabs scrollback` it and escalate (the trust dialog is the one exception, above). Once a person has chosen the answer, `cctabs key <tab> <option> --question "<text of the question>"` presses it (below). The 1 KB busy-tab refusal means shorten the message, not `--force` it.
 - All `send` forms and refusals: [references/sending.md](sending.md). Remote Control status across the fleet: [references/remote-control.md](remote-control.md).
 
 ## Workflow: Sending Input to a Session
@@ -64,6 +64,13 @@ See [suspended-tabs.md](suspended-tabs.md).
   (tabby-cctabs ≥ 0.1.6): it reads the tab's screen, because the output stream
   can't show what's in the box. With an older plugin, or a tab that has never
   been shown, `send` can't see the box and types as before.
+- **A dim prompt line is Claude's suggestion, not a draft.** An idle Claude
+  often shows a guess at your next message in its empty box (`❯ ok run the
+  tests`, dim, Tab accepts it). It isn't typed: `send` doesn't wait on it, and
+  typing replaces it. `cctabs scrollback` shows it as `❯ ⟨suggestion: …⟩`, and
+  `sessions --json` reports `prompt: {typed, suggestion}`. Plain scrollback
+  from an older plugin (no `screen`) can't tell the two apart, so don't treat
+  bare text after `❯` there as someone's unsent draft.
 - `--no-enter` leaves the text in the input box unsent. (Before 0.5.11 there
   was no way to turn the Enter off: `--enter=false` and `--no-enter` both read
   as "on".)
@@ -106,6 +113,23 @@ paste. (`--verify` knows the difference: it skips tool results and searches all
 of the session's real messages, not just the newest.)
 
 ### When a refusal fires, the refusal is usually right
+
+### Answering a menu a person has decided: `cctabs key`
+
+```bash
+cctabs key coord 2 --question "Which colour should"          # by number
+cctabs key coord Green --question "Which colour should"      # by label (start of it, any case)
+cctabs key coord Green --question "Which colour" --dry       # show the menu as read; press nothing
+```
+
+It answers a question menu, a permission prompt or a plan approval with **one option**:
+- **Only when the menu on screen asks `--question`** (spaces and case ignored). An answer
+  chosen for one question can't land on another that appeared meanwhile. Exit 2: no such menu.
+- **Only once the cursor is SEEN on that option:** it moves the cursor, re-reads, then presses
+  Enter, and checks the menu closed. Exit 3: no such option, or a label that starts two.
+  Exit 4: the cursor or the result couldn't be confirmed; nothing more is pressed.
+- ⛔ **The choice must be a person's.** `key` presses what someone decided; a driver that
+  picks an option itself is driving the menu blind with extra steps.
 
 Both of these have fired on a live fleet and been correct every time. Neither is
 a case for `--force`.
