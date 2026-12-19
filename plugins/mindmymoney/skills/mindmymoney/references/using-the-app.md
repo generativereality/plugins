@@ -30,7 +30,7 @@ splatting). The shell check refuses inline JSON, a heredoc of JSON and a `$` in 
 ## 2. Is the app running, and where is the vault?
 
 `"$CLI" app status` prints JSON: `app_path`, `running` (a daemon serves this vault), `vault` (by default
-`~/Mind My Money/`) and `first_run`. Run every other command from the vault folder.
+`~/AI/`, or `~/Mind My Money/` for an install from before December 2026) and `first_run`. Run every other command from the vault folder.
 
 If `running` is `false` and the task needs the app (anything that starts or steers work, or shows it to the person),
 run `"$CLI" app start`: it opens Mind My Money the way a person does and waits for it, up to two minutes.
