@@ -2,16 +2,16 @@
   "name": "revenuemagnet",
   "displayName": "Revenue Magnet",
   "description": "Build it, and they will come: \"it\" being the growth system around your product. Revenue Magnet maps everyone around your product from your own mail, calendar and analytics, and drafts the next part to build. This companion skill hands the growth work you raise in Claude Code to the app, once you say OK; the app is installed separately.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "generativereality",
     "url": "https://revenuemag.net"
   },
   "homepage": "https://revenuemag.net",
+  "repository": "https://github.com/generativereality/plugins",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://revenuemag.net/docs",
-  "repository": "https://github.com/generativereality/plugins",
   "supportUrl": "https://revenuemag.net/support",
   "privacyPolicyUrl": "https://revenuemag.net/legal/privacy-policy",
   "termsOfServiceUrl": "https://revenuemag.net/legal/terms"

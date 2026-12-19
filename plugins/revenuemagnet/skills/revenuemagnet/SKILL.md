@@ -1,6 +1,6 @@
 ---
 name: revenuemagnet
-description: Grow a product with Revenue Magnet (https://revenuemag.net), the growth system an agent builds and keeps for the person, on their own computer and their own Claude Code. Use this whenever the person talks about growing something they build or sell, even if they never name the app - an SEO article or a blog post, landing or comparison pages, a listing in a directory or an app store, a launch post, social posts, an ad campaign, analytics or Search Console, sign-ups and onboarding, referrals, a lead magnet, who is using or talking about the product, finding partners, customers or investors, or what to build next to bring people in. Offer to do the work in Revenue Magnet, which puts it on their map and in their review view.
+description: Grow a product with Revenue Magnet (https://revenuemag.net), the growth system an agent builds and keeps for the person, on their own computer and their own Claude Code. Use this whenever the person talks about growing something they build or sell, even if they never name the app - an SEO article or a blog post, landing or comparison pages, a listing in a directory or an app store, a launch post, social posts, an ad campaign, analytics or Search Console, sign-ups and onboarding, referrals, a lead magnet, who is using or talking about the product, finding partners, customers or investors, or what to build next to bring people in. Offer to do the work in Revenue Magnet, which puts it on their map and in their review view. Use it also to give a job to one of Revenue Magnet's studios from any session on this computer, including another app's session or another vault.
 ---
 
 # Revenue Magnet
@@ -47,7 +47,7 @@ is the place every round works from. A place this conversation already knows nee
 
 ## Handing the work over
 
-Use the hand-off in `references/using-the-app.md` (cadence `map-scan`), with the request in the person's words. Put in
+Use the hand-off in `references/using-the-app.md` (cadence `growth-round`), with the request in the person's words. Put in
 the note what this conversation knows that the work needs:
 
 - **where drafts and articles live** (a `content/` folder in the repo, the site's blog folder, a shared Drive), so the
@@ -61,6 +61,15 @@ It is designed to wait for that answer on the exact item and to send from the pe
 mistakes, and what it does under their accounts is the person's responsibility. Code changes (analytics
 events, pages, onboarding) are proposed on a branch for the person to review, and merged only on a yes to
 that merge.
+
+## Giving a job to one of Revenue Magnet's studios
+
+A studio is one of Revenue Magnet's own long-running sessions with a remit (content, engineering, a product's
+work), under `Notes/revenuemagnet/studios/<name>/` in its vault. To give one a job, **from this session or from
+another app's session or vault**, follow step 7 of `references/using-the-app.md`:
+`"$CLI" tool --vault "<vault>" studio_brief '@.tmp/args-<session>.json'`, with `vault` from `"$CLI" app status`.
+It writes the brief and starts the studio's session with it, or hands it to the one running. Never write the
+brief file into the queue by hand, and never ask the person to open or start the studio.
 
 ## Say what changed and where to see it
 
