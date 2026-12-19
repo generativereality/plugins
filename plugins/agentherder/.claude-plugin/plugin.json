@@ -1,0 +1,18 @@
+{
+  "name": "agentherder",
+  "displayName": "Agent Herder",
+  "description": "Run many Claude Code agents at once and get only the decisions: this companion skill puts your agents' questions on cards in the Agent Herder app, on your Mac and phone, passes messages between sessions, and holds anything sent in your name until you say Go. Needs the Agent Herder app, installed separately.",
+  "version": "0.1.0",
+  "author": {
+    "name": "generativereality",
+    "url": "https://agentherder.com"
+  },
+  "homepage": "https://agentherder.com",
+  "repository": "https://github.com/generativereality/plugins",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://agentherder.com/spec",
+  "supportUrl": "https://agentherder.com/contact",
+  "privacyPolicyUrl": "https://agentherder.com/legal/privacy",
+  "termsOfServiceUrl": "https://agentherder.com/legal/terms"
+}
