@@ -30,7 +30,7 @@ splatting). The shell check refuses inline JSON, a heredoc of JSON and a `$` in 
 ## 2. Is the app running, and where is the vault?
 
 `"$CLI" app status` prints JSON: `app_path`, `running` (a daemon serves this vault), `vault` (by default
-`~/Remember This/`) and `first_run`. Run every other command from the vault folder.
+`~/AI/`, or `~/Remember This/` for an install from before December 2026) and `first_run`. Run every other command from the vault folder.
 
 If `running` is `false` and the task needs the app (anything that starts or steers work, or shows it to the person),
 run `"$CLI" app start`: it opens Remember This the way a person does and waits for it, up to two minutes.
@@ -72,3 +72,22 @@ or Dropbox folder, a repo, a drafts folder), say so in the note: Remember This w
 
 Tell the person what the app did and where to look in Remember This. Never say nothing leaves the computer: what the agent
 reads goes to their AI provider under its terms.
+
+## 7. Give work to one of Remember This's studios, from any session
+
+A studio is one of Remember This's own long-running sessions with a remit (content, engineering, a product's work), kept in
+its vault under `Notes/rememberthis/studios/<name>/`. Brief one the same way from this session or from **another app's session on
+this computer** (another vault, another app's round or job), because `--vault` names Remember This's vault outright,
+whichever vault the session you are in belongs to:
+
+1. `"$CLI" app status` prints Remember This's `vault`. `"$CLI" tool --vault "<vault>" create_studio` (no arguments)
+lists its studios and their queues.
+2. Write `{"studio": "<its name>", "title": "<what is wanted, in a few words>", "brief": "<what is wrong or
+wanted, how to reproduce it, what to hand back>"}` to `.tmp/args-<session>.json` (`"$CLI" tool help
+studio_brief` lists the other fields), then run
+`"$CLI" tool --vault "<vault>" studio_brief '@.tmp/args-<session>.json'`. It writes the brief into the
+studio's queue and starts the studio's session with it, or hands it to the session already running; the answer
+says which.
+
+Never write a brief file into a studio's queue by hand: nothing starts the studio then. Never ask the person to open
+or start a studio: the command does it. The studio asks the person what it needs with its own cards in Remember This.

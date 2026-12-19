@@ -21,6 +21,7 @@ uses. Tools named for Clerk.AI, Mind My Money or Revenue Magnet (`period_close_*
 | `list_people_entities`, `list_places_entities`, `list_group_entities`, `get_entity` | the people, places and groups the app found |
 | `find_vault_files` | files in the vault by name or path |
 | `parse_tslog` | a time-log file as structured entries |
+| `notes_search`, `notes_read` ● | the person's Apple Notes, read-only (Mac): `notes_search query=<text>` lists matches with their `id`, `notes_read id=<id>` gives one note's text with checklists as `- [ ]` / `- [x]`. Never `osascript`/AppleScript for Notes (from a session it times out), and never open Notes' database yourself |
 
 ## Photos
 | Tool | What it does |

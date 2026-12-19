@@ -116,5 +116,9 @@ done, say so plainly and what would fix it.
 If the person hits a problem with the app itself, offer a bug report: `preview_bug_report`, then
 `submit_bug_report` only after they have read the preview and said yes.
 
+A story is told again for each **circle** the person shares with (Me, their family, friends, everyone they
+know): a **telling**, in that circle's languages and at the length its channel takes, which the person shares
+from the app with WhatsApp's or the mail app's own share. How they are kept: `references/tellings.md`.
+
 More: `references/vault.md` (where everything lives in the vault) and `references/commands.md`
 (every command Remember This uses).
