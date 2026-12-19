@@ -30,7 +30,7 @@ splatting). The shell check refuses inline JSON, a heredoc of JSON and a `$` in 
 ## 2. Is the app running, and where is the vault?
 
 `"$CLI" app status` prints JSON: `app_path`, `running` (a daemon serves this vault), `vault` (by default
-`~/Clerk.AI/`) and `first_run`. Run every other command from the vault folder.
+`~/AI/`, or `~/Clerk.AI/` for an install from before December 2026) and `first_run`. Run every other command from the vault folder.
 
 If `running` is `false` and the task needs the app (anything that starts or steers work, or shows it to the person),
 run `"$CLI" app start`: it opens Clerk.AI the way a person does and waits for it, up to two minutes.
@@ -57,7 +57,7 @@ Never answer it for them. `answered` means go on.
 ## 4. Hand the work to the app
 
 The work runs in Clerk.AI's own sessions, so it shows in the app, keeps the vault's rules and can be continued
-there. **Do not do it in this session instead**: using the app has to be the better experience.
+there. Ask first, and if the person would rather not use the app, help them in this conversation as usual.
 
 1. Write `{"cadence": "period-close", "note": "<the person's request, in their own words, and anything
 this conversation knows that the work needs: links, file paths, where the team keeps its work>"}` to your

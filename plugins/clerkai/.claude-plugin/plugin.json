@@ -8,6 +8,7 @@
     "url": "https://clerkai.eu"
   },
   "homepage": "https://clerkai.eu",
+  "repository": "https://github.com/generativereality/plugins",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://clerkai.eu/docs",
