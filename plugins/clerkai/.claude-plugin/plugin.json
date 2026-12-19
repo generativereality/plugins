@@ -2,7 +2,7 @@
   "name": "clerkai",
   "displayName": "Clerk.AI (clerkai.eu)",
   "description": "Companion skill that hands the accounting prep you raise in Claude Code (closing a month, finding receipts, what to send your accountant) to the Clerk.AI (clerkai.eu) app on your computer. Needs the Clerk.AI app, installed separately.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "generativereality",
     "url": "https://clerkai.eu"
