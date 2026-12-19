@@ -23,6 +23,7 @@ Claude Code plugin marketplace for [generativereality](https://github.com/genera
 | [rememberthis](https://rememberthis.ai) | Your own life, from your photos, voice memos and notes, with Remember This (https://rememberthis.ai). | `/plugin install rememberthis@generativereality` |
 | [agentherder](https://agentherder.com) | Run several Claude Code agents at once with Agent Herder (https://agentherder.com): their questions come to you as cards on your Mac and phone, and nothing goes out in your name until you say Go. | `/plugin install agentherder@generativereality` |
 | [exercise-log](plugins/exercise-log) | Keep a training log from what you say you did, and the next test on a program with levels such as Calisthenics Tree. Never health advice. | `/plugin install exercise-log@generativereality` |
+| [atyourservice](https://atyourservice.ai) | Ask Claude Code to keep track of something in your life (work, home, the kids, money) and this companion skill hands it to the At Your Service app on your computer, which asks you one question at a time. Needs the At Your Service app, installed separately. | `/plugin install atyourservice@generativereality` |
 
 ## Troubleshooting
 

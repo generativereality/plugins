@@ -1,0 +1,18 @@
+{
+  "name": "atyourservice",
+  "displayName": "At Your Service",
+  "description": "Ask Claude Code to keep track of something in your life (work, home, the kids, money) and this companion skill hands it to the At Your Service app on your computer, which asks you one question at a time. Needs the At Your Service app, installed separately.",
+  "version": "0.1.0",
+  "author": {
+    "name": "generativereality",
+    "url": "https://atyourservice.ai"
+  },
+  "homepage": "https://atyourservice.ai",
+  "repository": "https://github.com/generativereality/plugins",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://atyourservice.ai/support",
+  "privacyPolicyUrl": "https://atyourservice.ai/legal/privacy-policy",
+  "termsOfServiceUrl": "https://atyourservice.ai/legal/terms",
+  "documentationUrl": "https://atyourservice.ai/docs"
+}
