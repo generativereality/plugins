@@ -150,6 +150,25 @@ app from before this tool answers that it does not know it; then the path is
 all you can give. My Transcriber has no review view: `open_review` is refused,
 so do not call it.
 
+**Deleting a recording's audio and keeping its transcript.** When the person
+asks for that (a long memo whose text is enough, a recording they do not want
+kept), use the same action as the viewer's *Delete source audio (keep
+transcript)*:
+
+```
+"$CLI" tool delete_source_audio path="/path/to/library-file.md"
+```
+
+Without `confirm=true` nothing is deleted: the answer names the file that
+would go. Tell the person which recording that is, and once they say yes, run
+it again with `confirm=true`. The transcript stays word for word and the
+recording is marked transcript-only; it cannot be played or transcribed again,
+and it cannot be undone. For a Voice Memos recording the file deleted is the
+original in Voice Memos' own folder (the library keeps no copy), so Voice
+Memos can no longer play it either. An app from before this tool answers that
+it does not know it; then offer `open_transcription` so the person can do it
+from the viewer's menu.
+
 End by saying what happened and where it shows: *"Imported into My
 Transcriber and transcribed (12 min). The transcript is in the app's
 Transcribe tab, and saved to …/recording.transcript.md."*
