@@ -24,7 +24,7 @@
       },
       "source": "./plugins/browser-automation",
       "category": "web-browser",
-      "homepage": "https://github.com/generativereality/browser-automation"
+      "homepage": "https://generativereality.dev/browser-automation/"
     },
     {
       "name": "mytranscriber",
