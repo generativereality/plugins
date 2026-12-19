@@ -54,12 +54,12 @@ is a name of this session's own: other sessions share `.tmp/`), then:
 ```
 
 ```json
-{"cadence": "map-scan", "map": "<the map's slug>", "note": "<the person's request, in their own words>"}
+{"cadence": "growth-round", "map": "<the map's slug>", "note": "<the person's request, in their own words>"}
 ```
 
 Each map has its own round: if that map's round is already running, the note goes into it; otherwise a round starts
 with the note as its opening. The answer says which, and an error means the note did not arrive. The map is its
-folder under `Notes/revenuemagnet/maps/`; `"$CLI" tool round_status` lists the rounds running. A product with no
+folder under `Notes/revenueassistant/maps/`; `"$CLI" tool round_status` lists the rounds running. A product with no
 map yet gets one first: `"$CLI" tool create_map name="…" site="…"` answers with its slug.
 
 - **Put the context in the note**: the deal or company, what was said or promised, and **where the person or team
@@ -97,5 +97,5 @@ the round gets it. Write `{"paths": ["<file or folder, relative to the vault>"],
 |---|---|
 | Product name | **The Revenue Assistant**, with *The*; https://therevenueassistant.com beside it |
 | Data layer | https://api.therevenueassistant.com (API and MCP), companies only |
-| Records | `Notes/revenuemagnet/` in the vault (the shared engine's folder name) |
+| Records | `Notes/revenueassistant/` in the vault |
 | Support | the app's *Tell us* line, or https://therevenueassistant.com/support |

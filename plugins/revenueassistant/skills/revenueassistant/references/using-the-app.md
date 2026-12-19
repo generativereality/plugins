@@ -30,7 +30,7 @@ splatting). The shell check refuses inline JSON, a heredoc of JSON and a `$` in 
 ## 2. Is the app running, and where is the vault?
 
 `"$CLI" app status` prints JSON: `app_path`, `running` (a daemon serves this vault), `vault` (by default
-`~/The Revenue Assistant/`) and `first_run`. Run every other command from the vault folder.
+`~/AI/`, or `~/The Revenue Assistant/` for an install from before December 2026) and `first_run`. Run every other command from the vault folder.
 
 If `running` is `false` and the task needs the app (anything that starts or steers work, or shows it to the person),
 run `"$CLI" app start`: it opens The Revenue Assistant the way a person does and waits for it, up to two minutes.
@@ -59,7 +59,7 @@ Never answer it for them. `answered` means go on.
 The work runs in The Revenue Assistant's own sessions, so it shows in the app, keeps the vault's rules and can be continued
 there. Ask first, and if the person would rather not use the app, help them in this conversation as usual.
 
-1. Write `{"cadence": "map-scan", "map": "<the map's slug>", "note": "<the person's request, in their own words, and anything
+1. Write `{"cadence": "growth-round", "map": "<the map's slug>", "note": "<the person's request, in their own words, and anything
 this conversation knows that the work needs: links, file paths, where the team keeps its work>"}` to your
 arguments file, then run `"$CLI" tool trigger_dreamer '@.tmp/args-<session>.json'`. A round that is already
 running for that map gets the note; otherwise a round starts with it. The answer says which happened, and an
@@ -84,3 +84,22 @@ or Dropbox folder, a repo, a drafts folder), say so in the note: The Revenue Ass
 
 Tell the person what the app did and where to look in The Revenue Assistant. Never say nothing leaves the computer: what the agent
 reads goes to their AI provider under its terms.
+
+## 7. Give work to one of The Revenue Assistant's studios, from any session
+
+A studio is one of The Revenue Assistant's own long-running sessions with a remit (content, engineering, a product's work), kept in
+its vault under `Notes/revenueassistant/studios/<name>/`. Brief one the same way from this session or from **another app's session on
+this computer** (another vault, another app's round or job), because `--vault` names The Revenue Assistant's vault outright,
+whichever vault the session you are in belongs to:
+
+1. `"$CLI" app status` prints The Revenue Assistant's `vault`. `"$CLI" tool --vault "<vault>" create_studio` (no arguments)
+lists its studios and their queues.
+2. Write `{"studio": "<its name>", "title": "<what is wanted, in a few words>", "brief": "<what is wrong or
+wanted, how to reproduce it, what to hand back>"}` to `.tmp/args-<session>.json` (`"$CLI" tool help
+studio_brief` lists the other fields), then run
+`"$CLI" tool --vault "<vault>" studio_brief '@.tmp/args-<session>.json'`. It writes the brief into the
+studio's queue and starts the studio's session with it, or hands it to the session already running; the answer
+says which.
+
+Never write a brief file into a studio's queue by hand: nothing starts the studio then. Never ask the person to open
+or start a studio: the command does it. The studio asks the person what it needs with its own cards in The Revenue Assistant.
