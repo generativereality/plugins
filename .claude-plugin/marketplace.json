@@ -115,6 +115,16 @@
       "source": "./plugins/exercise-log",
       "category": "productivity",
       "homepage": "https://github.com/generativereality/plugins/tree/main/plugins/exercise-log"
+    },
+    {
+      "name": "agentherder",
+      "description": "Run many Claude Code agents at once and get only the decisions: this companion skill puts your agents' questions on cards in the Agent Herder app, on your Mac and phone, passes messages between sessions, and holds anything sent in your name until you say Go. Needs the Agent Herder app, installed separately.",
+      "author": {
+        "name": "generativereality"
+      },
+      "source": "./plugins/agentherder",
+      "category": "productivity",
+      "homepage": "https://agentherder.com"
     }
   ]
 }
